@@ -46,7 +46,12 @@ fail-under=10
 # a configuration file and invoke pylint by only typing pylint on the command
 # line. Any file passed as argument will overwrite any file set in the
 # configuration file.
-files=
+
+# ============================================================
+# Section B: all options in the config file, so the
+# folder to lint is set here and running "python -m pylint" is enough
+files=src
+# ============================================================
 
 # Interpret the stdin as a python script, whose filename needs to be passed as
 # the module_or_package argument.
@@ -59,7 +64,13 @@ ignore=CVS
 # ignore-list. The regex matches against paths and can be in Posix or Windows
 # format. Because '\\' represents the directory delimiter on Windows systems,
 # it can't be used as an escape character.
-ignore-paths=
+
+# ============================================================
+# Section B: src.utils is legacy code and
+# src.user_registration.signup_form is still a work in progress -> don't lint them
+ignore-paths=^src/utils/.*$,
+             ^src/user_registration/signup_form[.]py$
+# ============================================================
 
 # Files or directories matching the regular expression patterns are skipped.
 # The regex matches against base names, not paths. The default value ignores
@@ -71,7 +82,12 @@ ignore-patterns=^\.#
 # manipulated during runtime and thus existing member attributes cannot be
 # deduced by static analysis). It supports qualified module names, as well as
 # Unix pattern matching.
-ignored-modules=
+
+# ============================================================
+# Section B: src.network is an external package bought
+# from another company -> don't import it or check its members
+ignored-modules=src.network
+# ============================================================
 
 # Python code to execute, usually for sys.path manipulation such as
 # pygtk.require().
@@ -89,10 +105,23 @@ limit-inference-results=100
 
 # List of plugins (as comma separated values of python module names) to load,
 # usually to register additional checkers.
-load-plugins=
+
+# ============================================================
+# Section B: exceptions should be checked. The built-in exceptions checker is on by default.
+# These two extensions add extra exception checks: overlapping except clauses (overlapping-except) and try blocks that wrap too much code (too-many-try-statements)
+load-plugins=pylint.extensions.overlapping_exceptions,
+             pylint.extensions.broad_try_clause,
+             pylint_json2html
+# ============================================================
 
 # Pickle collected data for later comparisons.
-persistent=yes
+
+# ============================================================
+# Section B: checks must be reproducible, so don't save
+# results between runs; the output must not depend on earlier runs (was yes)
+persistent=no
+# ============================================================
+
 
 # Resolve imports to .pyi stubs if available. May reduce no-member messages and
 # increase not-an-iterable messages.
@@ -454,6 +483,10 @@ confidence=HIGH,
 # --enable=similarities". If you want to run only the classes checker, but have
 # no Warning level messages displayed, use "--disable=all --enable=classes
 # --disable=W".
+
+# ============================================================
+# Section B: we employ old code, so deprecated methods
+# (deprecated-method) and raising integers (raising-bad-type) are ignored
 disable=raw-checker-failed,
         bad-inline-option,
         locally-disabled,
@@ -463,7 +496,10 @@ disable=raw-checker-failed,
         deprecated-pragma,
         use-symbolic-message-instead,
         use-implicit-booleaness-not-comparison-to-string,
-        use-implicit-booleaness-not-comparison-to-zero
+        use-implicit-booleaness-not-comparison-to-zero,
+        deprecated-method,
+        raising-bad-type
+# ============================================================
 
 # Enable the message, report, category or checker with the given id(s). You can
 # either give multiple identifier separated by comma (,) or put this option
@@ -482,7 +518,10 @@ timeout-methods=requests.api.delete,requests.api.get,requests.api.head,requests.
 [MISCELLANEOUS]
 
 # Whether or not to search for fixme's in docstrings.
-check-fixme-in-docstring=no
+
+# ============================================================
+# Section B: all TODOs and FIXMEs should be listed (was no)
+check-fixme-in-docstring=yes
 
 # List of note tags to take in consideration, separated by a comma.
 notes=FIXME,
@@ -559,8 +598,12 @@ ignore-signatures=yes
 
 # Minimum lines number of a similarity. Setting it to 0 will disable the check,
 # but you should use disable=duplicate-code instead.
-min-similarity-lines=4
 
+# ============================================================
+# Section B: we wish to reduce code duplication, so
+# similarities should be detected more strictly (was 4)
+min-similarity-lines=3
+# ============================================================
 
 [SPELLING]
 
