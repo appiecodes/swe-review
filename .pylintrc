@@ -109,6 +109,7 @@ limit-inference-results=100
 # ============================================================
 # Section B: exceptions should be checked. The built-in exceptions checker is on by default.
 # These two extensions add extra exception checks: overlapping except clauses (overlapping-except) and try blocks that wrap too much code (too-many-try-statements)
+# pylint_json2html: adds the jsonextended output format used for the HTML report
 load-plugins=pylint.extensions.overlapping_exceptions,
              pylint.extensions.broad_try_clause,
              pylint_json2html
@@ -569,12 +570,11 @@ msg-template=
 # also give a reporter class, e.g. mypackage.mymodule.MyReporterClass.
 
 # ============================================================
-# Section B: automated checks must produce a structured
-# report -> json2 (improved JSON format with messages + score/statistics) instead
-# of the old json format; colorized for readable terminal output
+# Section B: structured report -> jsonextended (messages + stats), the input
+# format pylint-json2html needs to build the HTML report; colorized for the terminal
 output-format=jsonextended:reports/pylint.json,text:reports/pylint.txt,colorized
 
-# Tells whether to display a full report or only the messages.\
+# Tells whether to display a full report or only the messages.
 # Section B: report should contain score + messages
 reports=yes
 

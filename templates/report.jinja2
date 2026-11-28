@@ -46,9 +46,9 @@
     <body>
         <h1>Pylint report from {{report.template_name}}</h1>
 
-        {% if report.score %}
+        {% if report.score is not none %}
         <h2>Score</h2>
-        {{ "%.02f"|format(report.score) }} / 10
+        {{ "%.02f"|format([report.score, 0]|max) }} / 10
             {% if report.previous_score %}
             (previous score: {{ "%.02f"|format(report.previous_score) }} / 10)
             {% endif %}
