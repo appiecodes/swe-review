@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite errors="0" failures="3" name="mypy" skips="0" tests="3" time="2.284">
+  <testcase classname="mypy" file="src\user.py" line="1" name="mypy-py3_10-win32 src\user.py" time="2.284">
+    <failure message="mypy produced messages">src\user.py: note: In member "__init__" of class "User":
+src\user.py:23:20: error: Expression has type "Any"  [misc]
+            self.ref = get_user_ref(first_name, last_name)
+                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user.py: note: In member "register" of class "User":
+src\user.py:40:5: error: Function is missing a return type annotation  [no-untyped-def]
+        def register(self):
+        ^~~~~~~~~~~~~~~~~~~
+src\user.py:40:5: note: Use "-&gt; None" if function does not return a value
+src\user.py: note: In member "__init__" of class "Student":
+src\user.py:50:26: error: Argument 1 to "__init__" of "User" has incompatible type "tuple[str, str]"; expected "str"  [arg-type]
+            super().__init__(user.get_name(), None, user.get_dob())
+                             ^~~~~~~~~~~~~~~
+src\user.py:50:43: error: Argument 2 to "__init__" of "User" has incompatible type "None"; expected "str"  [arg-type]
+            super().__init__(user.get_name(), None, user.get_dob())
+                                              ^~~~
+src\user.py: note: In member "set_program" of class "Student":
+src\user.py:63:5: error: Function is missing a return type annotation  [no-untyped-def]
+        def set_program(self, degree: str):
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user.py: note: In member "__init__" of class "Admin":
+src\user.py:71:26: error: Argument 1 to "__init__" of "User" has incompatible type "tuple[str, str]"; expected "str"  [arg-type]
+            super().__init__(user.get_name(), None, user.get_dob())
+                             ^~~~~~~~~~~~~~~
+src\user.py:71:43: error: Argument 2 to "__init__" of "User" has incompatible type "None"; expected "str"  [arg-type]
+            super().__init__(user.get_name(), None, user.get_dob())
+                                              ^~~~
+src\user.py: note: In function "register_user":
+src\user.py:80:1: error: Function is missing a return type annotation  [no-untyped-def]
+    def register_user(form_data: SignupForm, userMan: UserManager):
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user.py:81:12: error: Cannot instantiate abstract class "User" with abstract attribute "register"  [abstract]
+        user = User(first_name=form_data.get_name().split(" ")[0],
+               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user.py:81:28: error: Call to untyped function "get_name" in typed context  [no-untyped-call]
+        user = User(first_name=form_data.get_name().split(" ")[0],
+                               ^~~~~~~~~~~~~~~~~~~~
+src\user.py:81:28: error: Expression has type "Any"  [misc]
+        user = User(first_name=form_data.get_name().split(" ")[0],
+                               ^~~~~~~~~~~~~~~~~~~~
+src\user.py:82:27: error: Call to untyped function "get_name" in typed context  [no-untyped-call]
+                    last_name=form_data.get_name().split(" ")[1],
+                              ^~~~~~~~~~~~~~~~~~~~
+src\user.py:82:27: error: Expression has type "Any"  [misc]
+                    last_name=form_data.get_name().split(" ")[1],
+                              ^~~~~~~~~~~~~~~~~~~~
+src\user.py:83:21: error: Call to untyped function "get_dob" in typed context  [no-untyped-call]
+                    dob=form_data.get_dob())
+                        ^~~~~~~~~~~~~~~~~~~
+src\user.py:83:21: error: Expression has type "Any"  [misc]
+                    dob=form_data.get_dob())
+                        ^~~~~~~~~~~~~~~~~~~
+src\user.py:84:15: error: Cannot instantiate abstract class "Student" with abstract attribute "register"  [abstract]
+        student = Student(facilities=[], user=user)
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user.py:85:25: error: Call to untyped function "get_degree" in typed context  [no-untyped-call]
+        student.set_program(form_data.get_degree())
+                            ^~~~~~~~~~~~~~~~~~~~~~
+src\user.py:85:25: error: Expression has type "Any"  [misc]
+        student.set_program(form_data.get_degree())
+                            ^~~~~~~~~~~~~~~~~~~~~~
+src\user.py:88:9: error: Call to untyped function "add_student" in typed context  [no-untyped-call]
+            userMan.add_student(student, user)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user.py: note: At top level:
+src\user.py:92:12: error: Cannot instantiate abstract class "User" with abstract attribute "register"  [abstract]
+        user = User(first_name="Test", last_name="", dob=date(0,0,0))
+               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user.py:93:5: error: Call to untyped function "register" of "User" in typed context  [no-untyped-call]
+        user.register()
+        ^~~~~~~~~~~~~~~</failure>
+  </testcase>
+  <testcase classname="mypy" file="src\special_facilities.py" line="1" name="mypy-py3_10-win32 src\special_facilities.py" time="2.284">
+    <failure message="mypy produced messages">src\special_facilities.py: note: In member "__init__" of class "Facility":
+src\special_facilities.py:20:16: error: Cannot determine type of "type"  [has-type]
+            assert self.type != None
+                   ^~~~~~~~~
+src\special_facilities.py:20:16: error: Expression has type "Any"  [misc]
+            assert self.type != None
+                   ^~~~~~~~~~~~~~~~~
+src\special_facilities.py: note: In member "get_type" of class "Facility":
+src\special_facilities.py:23:5: error: Function is missing a return type annotation  [no-untyped-def]
+        def get_type():
+        ^~~~~~~~~~~~~~~
+src\special_facilities.py:23:5: error: Method must have at least one argument. Did you forget the "self" argument?  [misc]
+        def get_type():
+        ^~~~~~~~~~~~~~~
+src\special_facilities.py:27:16: error: Name "self" is not defined  [name-defined]
+            return self.type
+                   ^~~~
+src\special_facilities.py:27:16: error: Expression has type "Any"  [misc]
+            return self.type
+                   ^~~~
+src\special_facilities.py: note: In member "get_name" of class "Facility":
+src\special_facilities.py:29:5: error: Function is missing a return type annotation  [no-untyped-def]
+        def get_name(self):
+        ^~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:33:16: error: Expression has type "Any"  [misc]
+            return get_facility_name(special_facility=self)
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:33:51: error: Argument "special_facility" to "get_facility_name" has incompatible type "Facility"; expected "EnumSpecialFacilties" 
+[arg-type]
+            return get_facility_name(special_facility=self)
+                                                      ^~~~
+src\special_facilities.py: note: In member "__str__" of class "Facility":
+src\special_facilities.py:35:5: error: Function is missing a type annotation  [no-untyped-def]
+        def __str__(self):
+        ^~~~~~~~~~~~~~~~~~
+src\special_facilities.py: note: In function "get_special_facilities":
+src\special_facilities.py:52:12: error: Invalid self argument "UserManager" to attribute function "get_user" with type "Callable[[str], User]"  [misc]
+        user = manager.get_user(user_id)
+               ^~~~~~~~~~~~~~~~
+src\special_facilities.py:52:12: error: Too many arguments for "get_user" of "UserManager"  [call-arg]
+        user = manager.get_user(user_id)
+               ^~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:52:12: note: Looks like the first special argument in a method is not named "self", "cls", or "mcs", maybe it is missing?
+src\special_facilities.py:54:12: error: Incompatible return value type (got "str", expected "int")  [return-value]
+        return str(user.facilities[0])
+               ^~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:54:16: error: "User" has no attribute "facilities"  [attr-defined]
+        return str(user.facilities[0])
+                   ^~~~~~~~~~~~~~~
+src\special_facilities.py:54:16: error: Expression has type "Any"  [misc]
+        return str(user.facilities[0])
+                   ^~~~~~~~~~~~~~~
+src\special_facilities.py: note: In function "get_facility_name":
+src\special_facilities.py:57:1: error: Function is missing a return type annotation  [no-untyped-def]
+    def get_facility_name(special_facility: EnumSpecialFacilties):
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:65:14: error: "type[EnumSpecialFacilties]" has no attribute "GROOTLETTERTYPE"  [attr-defined]
+            case EnumSpecialFacilties.GROOTLETTERTYPE:
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:65:14: error: Expression has type "Any"  [misc]
+            case EnumSpecialFacilties.GROOTLETTERTYPE:
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:69:14: error: "type[EnumSpecialFacilties]" has no attribute "RUITJESPAPIER"  [attr-defined]
+            case EnumSpecialFacilties.RUITJESPAPIER:
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:69:14: error: Expression has type "Any"  [misc]
+            case EnumSpecialFacilties.RUITJESPAPIER:
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:71:14: error: "type[EnumSpecialFacilties]" has no attribute "VOORLEES_SOFTWARE"  [attr-defined]
+            case EnumSpecialFacilties.VOORLEES_SOFTWARE:
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\special_facilities.py:71:14: error: Expression has type "Any"  [misc]
+            case EnumSpecialFacilties.VOORLEES_SOFTWARE:
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</failure>
+  </testcase>
+  <testcase classname="mypy" file="src\user_registration\manager.py" line="1" name="mypy-py3_10-win32 src\user_registration\manager.py" time="2.284">
+    <failure message="mypy produced messages">src\user_registration\manager.py: note: In member "__init__" of class "UserManager":
+src\user_registration\manager.py:9:5: error: Function is missing a return type annotation  [no-untyped-def]
+        def __init__(self):
+        ^~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:9:5: note: Use "-&gt; None" if function does not return a value
+src\user_registration\manager.py: note: In member "get_user" of class "UserManager":
+src\user_registration\manager.py:13:5: error: "self" parameter missing for a non-static method (or an invalid type for self)  [misc]
+        def get_user(username: str) -&gt; User:
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:13:5: error: Missing return statement  [return]
+        def get_user(username: str) -&gt; User:
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:14:9: error: Expression has type "Any"  [misc]
+            for user in self.users:
+            ^
+src\user_registration\manager.py:14:21: error: Name "self" is not defined  [name-defined]
+            for user in self.users:
+                        ^~~~
+src\user_registration\manager.py:15:16: error: Expression has type "Any"  [misc]
+                if user.get_name() == username:
+                   ^~~~
+src\user_registration\manager.py:16:17: error: Returning Any from function declared to return "User"  [no-any-return]
+                    return user
+                    ^~~~~~~~~~~
+src\user_registration\manager.py:16:24: error: Expression has type "Any"  [misc]
+                    return user
+                           ^~~~
+src\user_registration\manager.py: note: In member "edit_user" of class "UserManager":
+src\user_registration\manager.py:18:5: error: Function is missing a type annotation  [no-untyped-def]
+        def edit_user(self, facilities, userName):
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:19:9: error: Invalid self argument "UserManager" to attribute function "get_user" with type "Callable[[str], User]"  [misc]
+            self.get_user(userName).facilities = facilities
+            ^~~~~~~~~~~~~
+src\user_registration\manager.py:19:9: error: Too many arguments for "get_user" of "UserManager"  [call-arg]
+            self.get_user(userName).facilities = facilities
+            ^~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:19:9: note: Looks like the first special argument in a method is not named "self", "cls", or "mcs", maybe it is missing?
+src\user_registration\manager.py:19:9: error: "User" has no attribute "facilities"  [attr-defined]
+            self.get_user(userName).facilities = facilities
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:19:23: error: Expression has type "Any"  [misc]
+            self.get_user(userName).facilities = facilities
+                          ^~~~~~~~
+src\user_registration\manager.py: note: In member "add_student" of class "UserManager":
+src\user_registration\manager.py:22:5: error: Function is missing a type annotation  [no-untyped-def]
+        def add_student(self, user, student):
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:23:9: error: Expression type contains "Any" (has type "list[Any]")  [misc]
+            self.students.append(student)
+            ^~~~~~~~~~~~~
+src\user_registration\manager.py:23:30: error: Expression has type "Any"  [misc]
+            self.students.append(student)
+                                 ^~~~~~~
+src\user_registration\manager.py:24:9: error: Expression type contains "Any" (has type "list[Any]")  [misc]
+            self.users.append(user)
+            ^~~~~~~~~~
+src\user_registration\manager.py:24:27: error: Expression has type "Any"  [misc]
+            self.users.append(user)
+                              ^~~~
+src\user_registration\manager.py: note: In function "register_user":
+src\user_registration\manager.py:27:1: error: Function is missing a return type annotation  [no-untyped-def]
+    def register_user(form_data: SignupForm, userMan: UserManager):
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:29:16: error: Cannot instantiate abstract class "User" with abstract attribute "register"  [abstract]
+            user = User(first_name=form_data.get_name().split(" ")[0],
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:29:32: error: Call to untyped function "get_name" in typed context  [no-untyped-call]
+            user = User(first_name=form_data.get_name().split(" ")[0],
+                                   ^~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:29:32: error: Expression has type "Any"  [misc]
+            user = User(first_name=form_data.get_name().split(" ")[0],
+                                   ^~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:30:31: error: Call to untyped function "get_name" in typed context  [no-untyped-call]
+                        last_name=form_data.get_name().split(" ")[1],
+                                  ^~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:30:31: error: Expression has type "Any"  [misc]
+                        last_name=form_data.get_name().split(" ")[1],
+                                  ^~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:31:25: error: Call to untyped function "get_dob" in typed context  [no-untyped-call]
+                        dob=form_data.get_dob())
+                            ^~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:31:25: error: Expression has type "Any"  [misc]
+                        dob=form_data.get_dob())
+                            ^~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:32:19: error: Cannot instantiate abstract class "Student" with abstract attribute "register"  [abstract]
+            student = Student(facilities=[], user=user)
+                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:33:29: error: Call to untyped function "get_degree" in typed context  [no-untyped-call]
+            student.set_program(form_data.get_degree())
+                                ^~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:33:29: error: Expression has type "Any"  [misc]
+            student.set_program(form_data.get_degree())
+                                ^~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:35:9: error: Call to untyped function "add_student" in typed context  [no-untyped-call]
+            userMan.add_student(student, user)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\user_registration\manager.py:38:9: error: Exception must be derived from BaseException  [misc]
+            raise 3
+            ^~~~~~~
+src\user_registration\manager.py:41:9: error: Exception must be derived from BaseException  [misc]
+            raise 2
+            ^~~~~~~
+src\user_registration\manager.py:44:9: error: Exception must be derived from BaseException  [misc]
+            raise 1
+            ^~~~~~~</failure>
+  </testcase>
+</testsuite>
