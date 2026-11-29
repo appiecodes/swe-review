@@ -48,7 +48,7 @@
 
         
         <h2>Score</h2>
-        -2.13 / 10
+        0.00 / 10
             
         
 
@@ -65,7 +65,7 @@
                 <th>Obj</th>
                 <th>Message</th>
             </tr>
-            /* Color coding for message type aangepast aan de stijl */
+            
 
             
             <tr class="convention">
@@ -125,7 +125,7 @@
                 <td><code>unused-wildcard-import</code></td>
                 <td>W0614</td>
                 <td></td>
-                <td><pre>Unused import(s) acos, acosh, asin, asinh, atan, atan2, atanh, cbrt, ceil, comb, copysign, cos, cosh, degrees, dist, e, erf, erfc, exp, exp2, expm1, fabs, factorial, floor, fma, fmod, frexp, fsum, gamma, gcd, hypot, inf, isclose, isfinite, isinf, isnan, isqrt, lcm, ldexp, lgamma, log, log10, log1p, log2, modf, nan, nextafter, perm, pi, pow, prod, radians, remainder, sin, sinh, sqrt, sumprod, tan, tanh, tau, trunc and ulp from wildcard import of math</pre></td>
+                <td><pre>Unused import(s) acos, acosh, asin, asinh, atan, atan2, atanh, cbrt, ceil, comb, copysign, cos, cosh, degrees, dist, e, erf, erfc, exp, exp2, expm1, fabs, factorial, floor, fmod, frexp, fsum, gamma, gcd, hypot, inf, isclose, isfinite, isinf, isnan, isqrt, lcm, ldexp, lgamma, log, log10, log1p, log2, modf, nan, nextafter, perm, pi, pow, prod, radians, remainder, sin, sinh, sqrt, sumprod, tan, tanh, tau, trunc and ulp from wildcard import of math</pre></td>
             </tr>
             
             <tr class="convention">
@@ -271,7 +271,7 @@
                 <th>Obj</th>
                 <th>Message</th>
             </tr>
-            /* Color coding for message type aangepast aan de stijl */
+            
 
             
             <tr class="convention">
@@ -487,7 +487,7 @@
                 <th>Obj</th>
                 <th>Message</th>
             </tr>
-            /* Color coding for message type aangepast aan de stijl */
+            
 
             
             <tr class="refactor">
@@ -500,11 +500,11 @@
                 <td><pre>Similar lines in 2 files
 ==src.user:[80:86]
 ==src.user_registration.manager:[28:34]
-        user = User(first_name=form_data.get_name().split(&#34; &#34;)[0],
-                    last_name=form_data.get_name().split(&#34; &#34;)[1],
-                    dob=form_data.get_dob())
-        student = Student(facilities=[], user=user)
-        student.set_program(form_data.get_degree())
+    user = User(first_name=form_data.get_name().split(&#34; &#34;)[0],
+                last_name=form_data.get_name().split(&#34; &#34;)[1],
+                dob=form_data.get_dob())
+    student = Student(facilities=[], user=user)
+    student.set_program(form_data.get_degree())
 </pre></td>
             </tr>
             
@@ -515,7 +515,7 @@
                 <td><code>cyclic-import</code></td>
                 <td>R0401</td>
                 <td></td>
-                <td><pre>Cyclic import (src.special_facilities -&gt; src.user_registration.manager -&gt; src.user)</pre></td>
+                <td><pre>Cyclic import (src.user -&gt; src.user_registration.manager)</pre></td>
             </tr>
             
             <tr class="refactor">
@@ -525,7 +525,7 @@
                 <td><code>cyclic-import</code></td>
                 <td>R0401</td>
                 <td></td>
-                <td><pre>Cyclic import (src.user -&gt; src.user_registration.manager)</pre></td>
+                <td><pre>Cyclic import (src.special_facilities -&gt; src.user_registration.manager -&gt; src.user)</pre></td>
             </tr>
             
         </table>
@@ -541,7 +541,7 @@
                 <th>Obj</th>
                 <th>Message</th>
             </tr>
-            /* Color coding for message type aangepast aan de stijl */
+            
 
             
             <tr class="convention">

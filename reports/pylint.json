@@ -206,7 +206,7 @@
             "column": 0,
             "path": "src\\special_facilities.py",
             "symbol": "unused-wildcard-import",
-            "message": "Unused import(s) acos, acosh, asin, asinh, atan, atan2, atanh, cbrt, ceil, comb, copysign, cos, cosh, degrees, dist, e, erf, erfc, exp, exp2, expm1, fabs, factorial, floor, fma, fmod, frexp, fsum, gamma, gcd, hypot, inf, isclose, isfinite, isinf, isnan, isqrt, lcm, ldexp, lgamma, log, log10, log1p, log2, modf, nan, nextafter, perm, pi, pow, prod, radians, remainder, sin, sinh, sqrt, sumprod, tan, tanh, tau, trunc and ulp from wildcard import of math",
+            "message": "Unused import(s) acos, acosh, asin, asinh, atan, atan2, atanh, cbrt, ceil, comb, copysign, cos, cosh, degrees, dist, e, erf, erfc, exp, exp2, expm1, fabs, factorial, floor, fmod, frexp, fsum, gamma, gcd, hypot, inf, isclose, isfinite, isinf, isnan, isqrt, lcm, ldexp, lgamma, log, log10, log1p, log2, modf, nan, nextafter, perm, pi, pow, prod, radians, remainder, sin, sinh, sqrt, sumprod, tan, tanh, tau, trunc and ulp from wildcard import of math",
             "message-id": "W0614"
         },
         {
@@ -668,7 +668,7 @@
             "column": 0,
             "path": "src\\user_registration\\__init__.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==src.user:[80:86]\n==src.user_registration.manager:[28:34]\n        user = User(first_name=form_data.get_name().split(\" \")[0],\n                    last_name=form_data.get_name().split(\" \")[1],\n                    dob=form_data.get_dob())\n        student = Student(facilities=[], user=user)\n        student.set_program(form_data.get_degree())\n",
+            "message": "Similar lines in 2 files\n==src.user:[80:86]\n==src.user_registration.manager:[28:34]\n    user = User(first_name=form_data.get_name().split(\" \")[0],\n                last_name=form_data.get_name().split(\" \")[1],\n                dob=form_data.get_dob())\n    student = Student(facilities=[], user=user)\n    student.set_program(form_data.get_degree())\n",
             "message-id": "R0801"
         },
         {
@@ -679,7 +679,7 @@
             "column": 0,
             "path": "src\\user_registration\\__init__.py",
             "symbol": "cyclic-import",
-            "message": "Cyclic import (src.special_facilities -> src.user_registration.manager -> src.user)",
+            "message": "Cyclic import (src.user -> src.user_registration.manager)",
             "message-id": "R0401"
         },
         {
@@ -690,7 +690,7 @@
             "column": 0,
             "path": "src\\user_registration\\__init__.py",
             "symbol": "cyclic-import",
-            "message": "Cyclic import (src.user -> src.user_registration.manager)",
+            "message": "Cyclic import (src.special_facilities -> src.user_registration.manager -> src.user)",
             "message-id": "R0401"
         }
     ],
@@ -713,7 +713,7 @@
             "typealias": 0
         },
         "by_module": {
-            "C:\\Users\\abdir\\PycharmProjects\\swe-review\\.pylintrc": {
+            "C:\\Users\\Oubay\\PycharmProjects\\swe-review\\.pylintrc": {
                 "convention": 0,
                 "error": 0,
                 "fatal": 0,
@@ -827,23 +827,23 @@
             "total": 227
         },
         "modules_names": [
-            "src\\special_facilities.py",
             "src\\user_registration\\__init__.py",
-            "src\\user.py",
             "src\\user_registration\\manager.py",
-            "src\\__init__.py"
+            "src\\__init__.py",
+            "src\\user.py",
+            "src\\special_facilities.py"
         ],
         "dependencies": {
             "src.user_registration.manager": [
-                "src.user",
-                "src.special_facilities"
+                "src.special_facilities",
+                "src.user"
             ],
             "src.special_facilities": [
                 "src.user"
             ],
             "src.user_registration.signup_form": [
-                "src.user",
-                "src.user_registration.manager"
+                "src.user_registration.manager",
+                "src.user"
             ],
             "src.user": [
                 "src.user_registration.manager"
